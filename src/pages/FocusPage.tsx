@@ -88,13 +88,51 @@ export function FocusPage() {
                   <p className="mt-1 text-sm text-muted">{activeTask.topics}</p>
                 </div>
 
-                <div className="flex flex-col items-center gap-1">
-                  <p className="font-mono text-5xl font-bold tracking-tight text-ink">
-                    {formatClock(elapsedSec)}
-                  </p>
-                  <p className="text-sm text-muted">
-                    of {formatTotalLabel(activeTask.durationMin)}
-                  </p>
+                <div className="relative flex h-52 w-52 items-center justify-center">
+                  <svg
+                    viewBox="0 0 180 180"
+                    className="h-full w-full"
+                    aria-hidden="true"
+                  >
+                    <circle
+                      cx="90"
+                      cy="90"
+                      r="78"
+                      fill="none"
+                      stroke="var(--color-surface-2)"
+                      strokeWidth="12"
+                    />
+                    <circle
+                      cx="90"
+                      cy="90"
+                      r="78"
+                      fill="none"
+                      stroke="var(--color-primary)"
+                      strokeWidth="12"
+                      strokeLinecap="round"
+                      strokeDasharray={2 * Math.PI * 78}
+                      strokeDashoffset={
+                        2 *
+                        Math.PI *
+                        78 *
+                        (1 -
+                          Math.min(
+                            1,
+                            elapsedSec / Math.max(activeTask.durationMin * 60, 1)
+                          ))
+                      }
+                      transform="rotate(-90 90 90)"
+                      style={{ transition: 'stroke-dashoffset 250ms ease-out' }}
+                    />
+                  </svg>
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-1">
+                    <p className="font-mono text-3xl font-bold tracking-tight text-ink">
+                      {formatClock(elapsedSec)}
+                    </p>
+                    <p className="text-xs text-muted">
+                      of {formatTotalLabel(activeTask.durationMin)}
+                    </p>
+                  </div>
                 </div>
 
                 <div className="w-full max-w-md">

@@ -15,9 +15,9 @@ export function Card({
 }: CardProps) {
   return (
     <div
-      className={`rounded-lg border p-6 shadow-card ${
+      className={`rounded-lg border p-6 shadow-card transition-shadow duration-200 ${
         dashed ? 'border-dashed border-line' : 'border-line'
-      } ${muted ? 'bg-surface-2' : 'bg-surface'} ${className}`.trim()}
+      } ${muted ? 'bg-surface-2/70' : 'bg-surface'} ${className}`.trim()}
       {...props}
     >
       {children}

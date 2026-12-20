@@ -6,6 +6,7 @@ import {
   Button,
   Card,
   Chip,
+  Img,
   ProgressBar,
   Tabs,
 } from '../components/ui';
@@ -52,12 +53,12 @@ export function SchedulePage() {
 
   const renderBlockClass = (task: ScheduleTask) => {
     if (task.kind === 'study') {
-      return 'border border-line bg-surface text-ink';
+      return 'border border-primary/20 border-l-4 border-l-primary bg-surface text-ink shadow-card';
     }
     if (task.kind === 'skim') {
-      return 'border border-dashed border-line bg-surface-2 text-ink';
+      return 'border border-dashed border-accent/40 border-l-4 border-l-accent bg-accent-soft/50 text-ink';
     }
-    return 'border border-line bg-surface-2 text-muted';
+    return 'border border-line bg-surface-2/80 text-muted';
   };
 
   return (
@@ -89,9 +90,12 @@ export function SchedulePage() {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_336px]">
           <Card className="flex flex-col gap-3">
             {dayTasks.length === 0 ? (
-              <p className="py-10 text-center text-sm text-muted">
-                No tasks scheduled for this day.
-              </p>
+              <div className="flex flex-col items-center gap-3 py-10 text-center">
+                <Img slot="empty-schedule" alt="Empty schedule illustration" />
+                <p className="text-sm text-muted">
+                  No tasks scheduled for this day.
+                </p>
+              </div>
             ) : (
               dayTasks.map((task) => (
                 <div

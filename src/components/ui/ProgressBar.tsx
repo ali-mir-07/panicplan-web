@@ -14,10 +14,10 @@ export function ProgressBar({ value, max = 100, label, className = '' }: Progres
       aria-valuenow={Math.round(pct)}
       aria-valuemin={0}
       aria-valuemax={100}
-      className={`h-2.5 w-full overflow-hidden rounded-pill border border-line bg-surface-2 ${className}`.trim()}
+      className={`h-2.5 w-full overflow-hidden rounded-pill bg-surface-2 ${className}`.trim()}
     >
       <div
-        className="h-full rounded-pill bg-primary transition-all"
+        className="pp-progress-fill h-full rounded-pill transition-all duration-300 ease-out"
         style={{ width: `${pct}%` }}
       />
     </div>

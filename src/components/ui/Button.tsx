@@ -5,13 +5,14 @@ type Variant = 'primary' | 'secondary' | 'ghost' | 'danger';
 type Size = 'md' | 'sm';
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap min-h-[44px]';
+  'inline-flex items-center justify-center gap-2 rounded-md font-semibold transition-all duration-150 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap min-h-[44px]';
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-primary text-primary-ink hover:opacity-90 border border-primary',
-  secondary: 'bg-surface text-ink border border-line hover:bg-surface-2',
+  primary: 'pp-btn-primary bg-primary text-primary-ink border border-transparent',
+  secondary:
+    'bg-surface text-ink border border-line hover:bg-surface-2 hover:border-primary/30 active:bg-surface-2',
   ghost: 'bg-transparent text-ink hover:bg-surface-2 border border-transparent',
-  danger: 'bg-danger-soft text-danger border border-line hover:bg-surface-2',
+  danger: 'bg-danger-soft text-danger border border-danger/25 hover:bg-danger/15',
 };
 
 const sizes: Record<Size, string> = {

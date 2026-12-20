@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Plus, Trash2 } from 'lucide-react';
+import { Plus, Trash2, CheckCircle2, Clock, AlertTriangle } from 'lucide-react';
 import { AppShell } from '../components/layout';
 import {
   Button,
@@ -68,7 +68,7 @@ export function DashboardPage() {
         </div>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_336px]">
-          <Card className="flex flex-col justify-between gap-6">
+          <Card className="pp-hero-surface flex flex-col justify-between gap-6 border-primary/15">
             <div className="flex flex-col gap-4">
               <Img slot="hero" alt="Rescue plan illustration placeholder" />
               <div className="flex flex-col gap-2">
@@ -155,6 +155,15 @@ export function DashboardPage() {
                           : plan.status === 'TIGHT'
                             ? 'warning'
                             : 'success'
+                      }
+                      icon={
+                        plan.status === 'SHORT' ? (
+                          <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
+                        ) : plan.status === 'TIGHT' ? (
+                          <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                        ) : (
+                          <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        )
                       }
                     >
                       {plan.status}

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Loader2 } from 'lucide-react';
 import { AppShell } from '../components/layout';
-import { Button, Card, Chip, ProgressBar } from '../components/ui';
+import { Button, Card, Chip, Img, ProgressBar } from '../components/ui';
 import { usePlan } from '../state/PlanContext';
 import { analyzeMaterial } from '../lib/analyze';
 
@@ -89,8 +89,9 @@ export function AnalyzingPage() {
     >
       <div className="mx-auto flex max-w-xl flex-col items-center justify-center py-8">
         <Card className="flex w-full flex-col items-center gap-6 text-center">
+          <Img slot="analyzing" alt="Analyzing material illustration" />
           <Loader2
-            className="h-10 w-10 animate-spin text-ink"
+            className="h-7 w-7 animate-spin text-primary"
             aria-hidden="true"
           />
           <div>

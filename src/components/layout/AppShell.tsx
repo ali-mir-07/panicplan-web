@@ -75,7 +75,7 @@ export function AppShell({ breadcrumbs, step, children }: AppShellProps) {
             </Banner>
           </div>
         ) : null}
-        <main className="mx-auto w-full max-w-[1440px] flex-1 p-5 sm:p-8 lg:p-10">
+        <main className="pp-page-enter mx-auto w-full max-w-[1440px] flex-1 p-5 sm:p-8 lg:p-10">
           {children}
         </main>
       </div>

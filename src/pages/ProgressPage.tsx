@@ -1,3 +1,4 @@
+import { CalendarClock, CheckCircle2, Hourglass, SkipForward } from 'lucide-react';
 import { AppShell } from '../components/layout';
 import { ReplanModal } from '../components/ReplanModal';
 import { Button, Card, Chip, ProgressBar } from '../components/ui';
@@ -33,29 +34,49 @@ export function ProgressPage() {
         </h1>
 
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <Card className="p-4">
-            <p className="text-xs uppercase tracking-wide text-muted">Planned</p>
-            <p className="mt-1 text-2xl font-bold text-ink">
-              {progress.plannedHours} h
-            </p>
+          <Card className="flex items-start justify-between p-4">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted">Planned</p>
+              <p className="mt-1 text-2xl font-bold text-ink">
+                {progress.plannedHours} h
+              </p>
+            </div>
+            <div className="rounded-md bg-surface-2 p-2 text-primary">
+              <CalendarClock className="h-5 w-5" aria-hidden="true" />
+            </div>
           </Card>
-          <Card className="p-4">
-            <p className="text-xs uppercase tracking-wide text-muted">Done</p>
-            <p className="mt-1 text-2xl font-bold text-ink">
-              {progress.doneHours} h
-            </p>
+          <Card className="flex items-start justify-between p-4">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted">Done</p>
+              <p className="mt-1 text-2xl font-bold text-ink">
+                {progress.doneHours} h
+              </p>
+            </div>
+            <div className="rounded-md bg-success-soft p-2 text-success">
+              <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
+            </div>
           </Card>
-          <Card className="p-4">
-            <p className="text-xs uppercase tracking-wide text-muted">Left</p>
-            <p className="mt-1 text-2xl font-bold text-ink">
-              {progress.leftHours} h
-            </p>
+          <Card className="flex items-start justify-between p-4">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted">Left</p>
+              <p className="mt-1 text-2xl font-bold text-ink">
+                {progress.leftHours} h
+              </p>
+            </div>
+            <div className="rounded-md bg-warning-soft p-2 text-warning">
+              <Hourglass className="h-5 w-5" aria-hidden="true" />
+            </div>
           </Card>
-          <Card className="p-4">
-            <p className="text-xs uppercase tracking-wide text-muted">Skipped</p>
-            <p className="mt-1 text-2xl font-bold text-ink">
-              {progress.skippedHours} h
-            </p>
+          <Card className="flex items-start justify-between p-4">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted">Skipped</p>
+              <p className="mt-1 text-2xl font-bold text-ink">
+                {progress.skippedHours} h
+              </p>
+            </div>
+            <div className="rounded-md bg-danger-soft p-2 text-danger">
+              <SkipForward className="h-5 w-5" aria-hidden="true" />
+            </div>
           </Card>
         </div>
 

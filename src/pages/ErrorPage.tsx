@@ -1,6 +1,6 @@
 import { AlertCircle } from 'lucide-react';
 import { AppShell } from '../components/layout';
-import { ButtonLink, Card } from '../components/ui';
+import { ButtonLink, Card, Img } from '../components/ui';
 import { usePlan } from '../state/PlanContext';
 import { ANALYZE_ERROR_DETAILS } from '../lib/analyze';
 
@@ -18,8 +18,9 @@ export function ErrorPage() {
     >
       <div className="mx-auto flex max-w-xl flex-col items-center justify-center py-8">
         <Card className="flex w-full flex-col items-center gap-5 text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-pill border border-line bg-danger-soft text-danger">
-            <AlertCircle className="h-6 w-6" aria-hidden="true" />
+          <Img slot="error" alt="File error illustration" />
+          <div className="flex h-10 w-10 items-center justify-center rounded-pill border border-danger/20 bg-danger-soft text-danger">
+            <AlertCircle className="h-5 w-5" aria-hidden="true" />
           </div>
 
           <div>

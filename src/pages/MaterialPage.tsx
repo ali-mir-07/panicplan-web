@@ -7,6 +7,7 @@ import {
   ButtonLink,
   Card,
   Field,
+  Img,
   Tabs,
   Textarea,
 } from '../components/ui';
@@ -125,7 +126,8 @@ export function MaterialPage() {
                   handleFileChange(e.dataTransfer.files?.[0]);
                 }}
               >
-                <Upload className="h-6 w-6 text-muted" aria-hidden="true" />
+                <Img slot="upload" alt="Upload document illustration" />
+                <Upload className="h-5 w-5 text-primary" aria-hidden="true" />
                 <p className="text-sm font-medium text-ink">
                   Drag and drop a PDF, DOCX, TXT or image here
                 </p>
