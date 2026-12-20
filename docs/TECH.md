@@ -1,0 +1,5 @@
+# Tech
+Vite + React + TypeScript, Tailwind CSS v4 (@tailwindcss/vite), React Router, lucide-react (icons), Vitest (P2), zod (P4). Supabase (anonymous auth + Postgres with RLS; Edge Function `analyze-material` calling Gemini). Static deploy later (Vercel or Netlify).
+Structure: src/components/ui (Button, Card, Chip, Field, Tabs, Segmented, ProgressBar, Modal, Img, Banner, Table), src/components/layout (AppShell, Sidebar, TopBar, StepBar), src/pages (one file per screen), src/state/PlanContext.tsx, src/lib/planner (P2), src/lib/supabase.ts (P3), src/theme.css.
+Data model (P3): plans(id, user_id, name, type, deadline_at, hours_per_day, start_time, status, created_at); chapters(id, plan_id, title, topics jsonb, hours, importance, weakness, position); tasks(id, plan_id, chapter_id, day, start_min, duration_min, kind study|skim|break|lunch, status todo|doing|done|skipped). RLS: user_id = auth.uid().
+Decisions: desktop-first responsive; state in context until P3; anonymous auth, no passwords; Gemini key server-side only; default model gemini-3.5-flash-lite (set GEMINI_MODEL secret, confirm in Google AI Studio).
